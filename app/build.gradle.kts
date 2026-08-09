@@ -83,7 +83,7 @@ android {
                 "proguard-rules.pro"
             )
             resValue("string", "app_name", "RT")
-            buildConfigField("String", "PANTRIX_TOKEN", "\"px_f0t6wrgtoorbicx3sgcocib6y0ijon8advab\"")
+            buildConfigField("String", "PANTRIX_TOKEN", "\"px_czr7j76jdukfcrq89q67zbh0fxl9d258bh00\"")
         }
 
         debug {
@@ -91,7 +91,7 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
             resValue("string", "app_name", "RT Deb")
-            buildConfigField("String", "PANTRIX_TOKEN", "\"px_1oa68gya9p7js7y2mrmcbkuxnzzcq1okn87i\"")
+            buildConfigField("String", "PANTRIX_TOKEN", "\"px_3e04ijmg7a6mp3xb6z3s48euph16tqxkkeg7\"")
         }
 
         create("qaTest") {
@@ -108,7 +108,7 @@ android {
             // variant the published AARs resolved to, so qaTest behaviour is unchanged.
             matchingFallbacks += "release"
             resValue("string", "app_name", "RT Test")
-            buildConfigField("String", "PANTRIX_TOKEN", "\"px_lxsp3ls5eej7wcota4zhtvl2k42hz6s4pvo9\"")
+            buildConfigField("String", "PANTRIX_TOKEN", "\"px_kubrkt1w89eg60ne0wvuxv2c491rzlezfiav\"")
         }
     }
 
