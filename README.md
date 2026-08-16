@@ -140,11 +140,22 @@ defaultConfig {
     buildConfigField("String", "PANTRIX_URL", "\"http://10.0.2.2:8099\"")
 }
 buildTypes {
-    release { buildConfigField("String", "PANTRIX_TOKEN", "\"px_f0t…\"") }
+    release {
+        buildConfigField("String", "PANTRIX_URL", "\"https://api.pantrixapp.com\"")
+        buildConfigField("String", "PANTRIX_TOKEN", "\"px_f0t…\"")
+    }
     debug   { buildConfigField("String", "PANTRIX_TOKEN", "\"px_1oa…\"") }
-    create("qaTest") { buildConfigField("String", "PANTRIX_TOKEN", "\"px_lxs…\"") }
+    create("qaTest") {
+        // initWith(release) copies release's fields — undo the production URL here.
+        buildConfigField("String", "PANTRIX_URL", "\"http://10.0.2.2:8099\"")
+        buildConfigField("String", "PANTRIX_TOKEN", "\"px_lxs…\"")
+    }
 }
 ```
+
+Only `release` goes to production; `debug` and `qaTest` keep the local TEST backend. Because
+`allowInsecureConnection` is derived from the URL scheme, the https origin switches cleartext off for
+release on its own.
 
 **An SDK ingest key in `BuildConfig` is correct, not a leak.** It ships inside the app and is extractable
 from any APK by design — the backend treats it as public. The **CI** keys are the secret ones, and they

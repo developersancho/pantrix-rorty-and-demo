@@ -15,6 +15,7 @@ plugins {
 val localProps = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.let { load(FileInputStream(it)) }
 }
+
 fun ciKey(variant: String): String =
     (localProps["pantrix.ci.key.$variant"] as String?)
         ?: providers.environmentVariable("PANTRIX_CI_KEY_${variant.uppercase()}").orNull
@@ -28,7 +29,11 @@ pantrix {
         // alias for the host loopback and only means anything from inside the emulator — the SDK's
         // runtime url uses that, this does not. Getting them the same way round costs a build-long
         // socket timeout.
-        apiUrl = "http://localhost:8099/api"
+        apiUrl = if (name == "release") {
+            "https://api.pantrixapp.com/api"
+        } else {
+            "http://localhost:8099/api"
+        }
         // debug is not minified — R8 never runs, so no mapping.txt exists to upload. An absent key
         // also disables the variant rather than failing the build on a machine that has no creds.
         enabled = name != "debug" && key.isNotEmpty()
@@ -42,8 +47,9 @@ android {
     defaultConfig {
         applicationId = "com.developersancho.pantrixrortyanddemo"
         // The emulator reaches the host's loopback at 10.0.2.2 (a real device needs the Mac's LAN IP).
-        // Every variant points at the local TEST backend today; only the release arm changes when a
-        // production backend exists.
+        // This is the default for the locally-backed variants; `release` overrides it with production
+        // below. Origin only, no path — the SDK appends /api/v1/sdk/… itself (the Gradle plugin's
+        // `apiUrl` above is the other convention and does include /api).
         buildConfigField("String", "PANTRIX_URL", "\"http://10.0.2.2:8099\"")
         minSdk = 24
         targetSdk = 37
@@ -53,7 +59,8 @@ android {
 
     signingConfigs {
         create("signingConfigRelease") {
-            val keystorePropertiesFile = project.rootProject.file("signing/release.signing.properties")
+            val keystorePropertiesFile =
+                project.rootProject.file("signing/release.signing.properties")
             if (!keystorePropertiesFile.exists()) {
                 System.err.println("📜 Missing release.signing.properties file for release signing")
             } else {
@@ -83,7 +90,14 @@ android {
                 "proguard-rules.pro"
             )
             resValue("string", "app_name", "RT")
-            buildConfigField("String", "PANTRIX_TOKEN", "\"px_czr7j76jdukfcrq89q67zbh0fxl9d258bh00\"")
+            // Production backend. https, so `BuildVariant.allowInsecureConnection` turns itself off
+            // for this variant — nothing else has to branch on the build type.
+            buildConfigField("String", "PANTRIX_URL", "\"https://api.pantrixapp.com\"")
+            buildConfigField(
+                "String",
+                "PANTRIX_TOKEN",
+                "\"px_4f8i2vigq5j34xl51etbc4bqycfc5wym8dsb\""
+            )
         }
 
         debug {
@@ -91,7 +105,11 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
             resValue("string", "app_name", "RT Deb")
-            buildConfigField("String", "PANTRIX_TOKEN", "\"px_3e04ijmg7a6mp3xb6z3s48euph16tqxkkeg7\"")
+            buildConfigField(
+                "String",
+                "PANTRIX_TOKEN",
+                "\"px_3e04ijmg7a6mp3xb6z3s48euph16tqxkkeg7\""
+            )
         }
 
         create("qaTest") {
@@ -108,7 +126,14 @@ android {
             // variant the published AARs resolved to, so qaTest behaviour is unchanged.
             matchingFallbacks += "release"
             resValue("string", "app_name", "RT Test")
-            buildConfigField("String", "PANTRIX_TOKEN", "\"px_kubrkt1w89eg60ne0wvuxv2c491rzlezfiav\"")
+            // initWith(release) copies release's buildConfigFields too, production URL included.
+            // qaTest still talks to the local TEST backend, so put the default back explicitly.
+            buildConfigField("String", "PANTRIX_URL", "\"http://10.0.2.2:8099\"")
+            buildConfigField(
+                "String",
+                "PANTRIX_TOKEN",
+                "\"px_kubrkt1w89eg60ne0wvuxv2c491rzlezfiav\""
+            )
         }
     }
 
