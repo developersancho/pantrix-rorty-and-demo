@@ -75,7 +75,10 @@ class LabFragment : Fragment(R.layout.fragment_lab) {
             "Pantrix.trackException(…) — the app keeps running"
         ) {
             runCatching { error("Lab: a deliberately handled failure") }
-                .onFailure { Pantrix.trackException(it, mapOf("screen" to "Lab")) }
+                .onFailure {
+                    // Sent under the event's `attributes`: string, number and boolean values.
+                    Pantrix.trackException(it, mapOf("screen" to "Lab", "attempt" to 1, "recoverable" to true))
+                }
             toast("handled exception reported")
         }
 

@@ -9,6 +9,11 @@ pluginManagement {
         }
         mavenCentral()
         gradlePluginPortal()
+        // Local Pantrix build (`./gradlew publishFusedMavenLocal …` in pantrix-sdk-android): checked
+        // first, so a `-local` version resolves from ~/.m2 and a released one falls through to GitHub.
+        mavenLocal {
+            content { includeGroupByRegex("com\\.pantrix.*") }
+        }
         // Pantrix SDK + its Gradle plugin. A raw-content Maven repo on the distribution repo's
         // `maven-repo` branch — the group filter keeps every other dependency off it.
         maven {
@@ -25,6 +30,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // Local Pantrix build (`./gradlew publishFusedMavenLocal …` in pantrix-sdk-android): checked
+        // first, so a `-local` version resolves from ~/.m2 and a released one falls through to GitHub.
+        mavenLocal {
+            content { includeGroupByRegex("com\\.pantrix.*") }
+        }
         // Pantrix SDK + its Gradle plugin. A raw-content Maven repo on the distribution repo's
         // `maven-repo` branch — the group filter keeps every other dependency off it.
         maven {
