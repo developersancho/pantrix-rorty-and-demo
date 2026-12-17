@@ -56,6 +56,12 @@ class CrashLabFragment : Fragment(R.layout.fragment_crash_lab) {
         container.actionRow("SIGSEGV", "A native signal — read from the system tombstone on API 31+") {
             Process.sendSignal(Process.myPid(), SIGSEGV)
         }
+        container.actionRow(
+            "SIGSEGV in the app's own library",
+            "A null write in libcrashlab.so — symbolicated once its .so is uploaded"
+        ) {
+            NativeCrash.crash()
+        }
 
         container.sectionHeader("ANR")
         container.actionRow("Block the main thread (12s)", "Long enough for the watchdog to fire") {
