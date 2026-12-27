@@ -3,7 +3,7 @@ package com.developersancho.pantrixrortyanddemo.app
 import android.app.Application
 import com.pantrix.api.Pantrix
 import com.pantrix.api.PantrixConfig
-import com.pantrix.core.config.StorageEncryption
+import com.pantrix.api.StorageEncryption
 import com.pantrix.feedback.api.FeedbackConfig
 import com.pantrix.feedback.api.PantrixFeedback
 import com.pantrix.inspector.api.InspectorConfig

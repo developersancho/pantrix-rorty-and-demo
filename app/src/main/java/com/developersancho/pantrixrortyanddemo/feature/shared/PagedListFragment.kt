@@ -11,8 +11,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.developersancho.pantrixrortyanddemo.R
 import com.developersancho.pantrixrortyanddemo.databinding.FragmentPagedListBinding
+import com.pantrix.api.InteractionType
 import com.pantrix.api.Pantrix
-import com.pantrix.core.processors.event.data.interaction.InteractionType
 import kotlinx.coroutines.launch
 
 /**

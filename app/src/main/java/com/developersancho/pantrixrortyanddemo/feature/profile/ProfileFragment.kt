@@ -17,8 +17,8 @@ import dagger.hilt.android.AndroidEntryPoint
  * User identity, kept separate from the Lab — the Lab is about events, this is about *who* the events
  * belong to. Mirrors the iOS demo's Profile tab.
  *
- * Covers the three methods `1.0.0-beta.6` added to the public surface — `clearUser`, `setCdId` and
- * `getCdId`. They had always existed on the facade with no passthrough, so until that release a user
+ * Covers the three methods `1.0.0-beta.6` added to the public surface — `clearUser`, `setCustomDeviceId` and
+ * `getCustomDeviceId`. They had always existed on the facade with no passthrough, so until that release a user
  * could be identified here and never de-identified.
  */
 @AndroidEntryPoint
@@ -53,9 +53,9 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         }
         container.actionRow(
             "Unset a property",
-            "Pantrix.unsetUserProperty(\"favorite_show\")"
+            "Pantrix.removeUserProperty(\"favorite_show\")"
         ) {
-            Pantrix.unsetUserProperty("favorite_show")
+            Pantrix.removeUserProperty("favorite_show")
             toast("property unset")
         }
         container.actionRow(
@@ -71,16 +71,16 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         container.sectionHeader("Custom device id")
         container.actionRow(
             "Set a custom device id",
-            "Pantrix.setCdId(\"$DEMO_CD_ID\") — rides on every later event"
+            "Pantrix.setCustomDeviceId(\"$DEMO_CD_ID\") — rides on every later event"
         ) {
-            Pantrix.setCdId(DEMO_CD_ID)
+            Pantrix.setCustomDeviceId(DEMO_CD_ID)
             toast("cdId set")
         }
         container.actionRow(
             "Read it back",
-            "Pantrix.getCdId() — null before init, and before anything set one"
+            "Pantrix.getCustomDeviceId() — null before init, and before anything set one"
         ) {
-            toast("cdId = ${Pantrix.getCdId() ?: "null"}")
+            toast("cdId = ${Pantrix.getCustomDeviceId() ?: "null"}")
         }
 
         container.sectionHeader("This build")

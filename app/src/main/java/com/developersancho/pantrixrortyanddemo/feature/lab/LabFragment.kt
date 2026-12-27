@@ -1,7 +1,6 @@
 package com.developersancho.pantrixrortyanddemo.feature.lab
 
 import android.os.Bundle
-import android.os.SystemClock
 import android.view.View
 import android.widget.Toast
 import androidx.fragment.app.Fragment
@@ -9,8 +8,8 @@ import androidx.navigation.fragment.findNavController
 import com.developersancho.pantrixrortyanddemo.R
 import com.developersancho.pantrixrortyanddemo.app.BuildVariant
 import com.developersancho.pantrixrortyanddemo.databinding.FragmentLabBinding
+import com.pantrix.api.InteractionType
 import com.pantrix.api.Pantrix
-import com.pantrix.core.processors.event.data.interaction.InteractionType
 import com.pantrix.feedback.api.PantrixFeedback
 import com.pantrix.inspector.api.PantrixInspector
 import dagger.hilt.android.AndroidEntryPoint
@@ -44,9 +43,9 @@ class LabFragment : Fragment(R.layout.fragment_lab) {
         }
         container.actionRow(
             "Track a screen manually",
-            "Pantrix.trackScreenView(\"LabManualScreen\") — obfuscation-proof name"
+            "Pantrix.trackScreen(\"LabManualScreen\") — obfuscation-proof name"
         ) {
-            Pantrix.trackScreenView("LabManualScreen")
+            Pantrix.trackScreen("LabManualScreen")
             toast("screen view sent")
         }
 
@@ -55,13 +54,12 @@ class LabFragment : Fragment(R.layout.fragment_lab) {
             "Manual trackHttp",
             "For a client the SDK does not instrument"
         ) {
-            val start = SystemClock.elapsedRealtime()
+            val start = System.currentTimeMillis()
             Pantrix.trackHttp(
                 url = "https://rickandmortyapi.com/api/character/1",
-                path = "/api/character/1",
                 method = "GET",
                 startTime = start,
-                endTime = SystemClock.elapsedRealtime(),
+                endTime = System.currentTimeMillis(),
                 statusCode = 200,
                 error = null,
                 client = "lab-manual"

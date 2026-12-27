@@ -1,7 +1,6 @@
 package com.developersancho.pantrixrortyanddemo.di
 
 import com.developersancho.pantrixrortyanddemo.network.RickMortyApi
-import com.pantrix.api.Pantrix
 import com.pantrix.okhttp.api.PantrixEventListenerFactory
 import com.pantrix.okhttp.api.PantrixOkHttpApplicationInterceptor
 import com.squareup.moshi.Moshi
@@ -27,18 +26,13 @@ object NetworkModule {
      * different jobs: the interceptor sees the request/response pair (method, url, status, bodies),
      * the event listener supplies the timings the interceptor cannot observe.
      *
-     * `getOkHttpEventCollector()` returns null when HTTP tracking isn't available, so this degrades
-     * to a plain client instead of failing.
+     * They may be made before `Pantrix.init`, and without it the client is a plain one.
      */
     @Provides
     @Singleton
     fun okHttpClient(): OkHttpClient = OkHttpClient.Builder()
-        .apply {
-            Pantrix.getOkHttpEventCollector()?.let { collector ->
-                addInterceptor(PantrixOkHttpApplicationInterceptor(collector))
-                eventListenerFactory(PantrixEventListenerFactory(collector = collector, delegate = null))
-            }
-        }
+        .addInterceptor(PantrixOkHttpApplicationInterceptor())
+        .eventListenerFactory(PantrixEventListenerFactory())
         .build()
 
     @Provides
