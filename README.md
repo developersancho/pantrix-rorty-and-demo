@@ -382,6 +382,7 @@ handled by step 10; this is about screen names, which are not deobfuscated on th
 ```
 
 Needs a Pantrix TEST backend on `http://localhost:8099`, reachable from the emulator at `10.0.2.2:8099`.
+On Android 17 and later the app asks for the local network at its first start; allow it, or the events stay on the device.
 A physical device needs the Mac's LAN IP in `PANTRIX_URL` instead (and the TEST backend publishes 8099 on
 `127.0.0.1` only, so it also needs a forwarder bound to that IP).
 
