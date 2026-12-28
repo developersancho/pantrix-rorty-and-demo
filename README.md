@@ -1,7 +1,7 @@
 # Pantrix Rorty — Android demo
 
 A from-scratch **MVVM / ViewBinding** sample app that integrates the published
-[Pantrix Android SDK](https://github.com/developersancho/pantrix-sdk-android-aar) (`1.0.0-beta.7`) and
+[Pantrix Android SDK](https://github.com/develappsancho/pantrix-sdk-android-package) (`1.0.0`) and
 exercises every SDK surface, using the
 [Rick & Morty REST API](https://rickandmortyapi.com/documentation#rest) as its data source. It is the
 Android counterpart of the `pantrix-rorty-ios-uikit-demo` app.
@@ -31,8 +31,8 @@ something crashes or you look at the data.
 
 ## 1. Add the Maven repository
 
-The SDK is **not on Maven Central**. It is served as raw files from the `maven-repo` branch of the
-distribution repo, so the URL has to be declared by hand — in
+The SDK is **not on Maven Central**. It comes from `https://maven.pantrixapp.com`, which needs
+no login, so the URL has to be declared by hand — in
 [`settings.gradle.kts`](settings.gradle.kts), in **both** blocks:
 
 ```kotlin
@@ -40,7 +40,7 @@ pluginManagement {
     repositories {
         /* … */
         maven {
-            url = uri("https://raw.githubusercontent.com/developersancho/pantrix-sdk-android-aar/maven-repo/")
+            url = uri("https://maven.pantrixapp.com")
             content { includeGroupByRegex("com\\.pantrix.*") }
         }
     }
@@ -48,7 +48,7 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories {
         /* … */
-        maven { url = uri("…/maven-repo/"); content { includeGroupByRegex("com\\.pantrix.*") } }
+        maven { url = uri("https://maven.pantrixapp.com"); content { includeGroupByRegex("com\\.pantrix.*") } }
     }
 }
 ```
@@ -57,7 +57,7 @@ Both, because the Gradle plugin (step 10) resolves through `pluginManagement` an
 `dependencyResolutionManagement` — declaring it in one place leaves the other half unresolvable.
 
 The `content { includeGroupByRegex(…) }` filter is not decoration. Without it Gradle asks
-raw.githubusercontent.com for *every* dependency in the build before falling through to Central, which
+that address for *every* dependency in the build before falling through to Central, which
 is both slow and a needless amount of traffic to a host that knows nothing about them.
 
 ## 2. Version catalog
@@ -67,7 +67,7 @@ including the Gradle plugin, so they can never drift apart:
 
 ```toml
 [versions]
-pantrix = "1.0.0-beta.7"
+pantrix = "1.0.0"
 
 [libraries]
 pantrix-sdk            = { group = "com.pantrix.analytics", name = "pantrix-sdk",            version.ref = "pantrix" }
@@ -305,7 +305,7 @@ own: the SDK deliberately does not declare it, so the requirement is not hidden 
 ## 10. R8 mapping upload (release + qaTest)
 
 A minified Android stack trace is meaningless without the R8 `mapping.txt`. The
-[`com.pantrix.gradle`](https://github.com/developersancho/pantrix-sdk-android-aar) plugin embeds a
+[`com.pantrix.gradle`](https://github.com/develappsancho/pantrix-sdk-android-package) plugin embeds a
 content-UUID of the mapping into the APK's assets and uploads the mapping under that same id, so the
 backend can match a crash to its mapping without guessing.
 

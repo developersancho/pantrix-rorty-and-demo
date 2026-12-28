@@ -10,14 +10,14 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
         // Local Pantrix build (`./gradlew publishFusedMavenLocal …` in pantrix-sdk-android): checked
-        // first, so a `-local` version resolves from ~/.m2 and a released one falls through to GitHub.
+        // first, so a `-local` version resolves from ~/.m2 and a released one falls through to the address below.
         mavenLocal {
             content { includeGroupByRegex("com\\.pantrix.*") }
         }
-        // Pantrix SDK + its Gradle plugin. A raw-content Maven repo on the distribution repo's
-        // `maven-repo` branch — the group filter keeps every other dependency off it.
+        // Pantrix SDK + its Gradle plugin. The group filter keeps every
+        // other dependency off it.
         maven {
-            url = uri("https://raw.githubusercontent.com/developersancho/pantrix-sdk-android-aar/maven-repo/")
+            url = uri("https://maven.pantrixapp.com")
             content { includeGroupByRegex("com\\.pantrix.*") }
         }
     }
@@ -31,14 +31,14 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         // Local Pantrix build (`./gradlew publishFusedMavenLocal …` in pantrix-sdk-android): checked
-        // first, so a `-local` version resolves from ~/.m2 and a released one falls through to GitHub.
+        // first, so a `-local` version resolves from ~/.m2 and a released one falls through to the address below.
         mavenLocal {
             content { includeGroupByRegex("com\\.pantrix.*") }
         }
-        // Pantrix SDK + its Gradle plugin. A raw-content Maven repo on the distribution repo's
-        // `maven-repo` branch — the group filter keeps every other dependency off it.
+        // Pantrix SDK + its Gradle plugin. The group filter keeps every
+        // other dependency off it.
         maven {
-            url = uri("https://raw.githubusercontent.com/developersancho/pantrix-sdk-android-aar/maven-repo/")
+            url = uri("https://maven.pantrixapp.com")
             content { includeGroupByRegex("com\\.pantrix.*") }
         }
     }
