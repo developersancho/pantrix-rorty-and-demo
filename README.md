@@ -1,7 +1,7 @@
 # Pantrix Rorty — Android demo
 
 A from-scratch **MVVM / ViewBinding** sample app that integrates the published
-[Pantrix Android SDK](https://github.com/develappsancho/pantrix-sdk-android-package) (`1.0.0`) and
+[Pantrix Android SDK](https://github.com/develappsancho/pantrix-sdk-android-package) (`1.0.1`) and
 exercises every SDK surface, using the
 [Rick & Morty REST API](https://rickandmortyapi.com/documentation#rest) as its data source. It is the
 Android counterpart of the `pantrix-rorty-ios-uikit-demo` app.
@@ -67,7 +67,7 @@ including the Gradle plugin, so they can never drift apart:
 
 ```toml
 [versions]
-pantrix = "1.0.0"
+pantrix = "1.0.1"
 
 [libraries]
 pantrix-sdk            = { group = "com.pantrix.analytics", name = "pantrix-sdk",            version.ref = "pantrix" }
